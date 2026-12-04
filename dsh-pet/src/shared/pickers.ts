@@ -58,9 +58,9 @@ export const nextWorkStatusAnim = (pool: readonly EventSlot[], current: string):
 /** 生成 [min, max) 区间内的随机整数。 */
 export const randomBetween = (min: number, max: number): number => Math.floor(min + Math.random() * (max - min));
 
-/** 按权重在分类池中选一个分类；镜像（朝右）时排除 noMirror 分类并归一化剩余权重，池空返回 null。 */
+/** 从有动作且可自动播放的分类中按权重抽取，优先避开朝右的 noMirror 分类，池空返回 null。 */
 export const pickWeightedCategory = (categories: Category[], facing: string): Category | null => {
-  const cats = categories.filter((c) => c.actions.length > 0);
+  const cats = categories.filter((c) => c.weight !== 0 && c.actions.length > 0);
   if (!cats.length) return null;
   const filtered = cats.filter((c) => !(c.noMirror && facing === 'right'));
   const eligible = filtered.length ? filtered : cats;

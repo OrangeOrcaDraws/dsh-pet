@@ -31,9 +31,10 @@ export interface MovesConfig {
   actions: MoveSpec[];
 }
 
-/** 随机动作分类（带文字、镜像会颠倒，facing=right 时跳过）。 */
+/** 动作分类，供随机播放、对话联动及手动菜单使用。 */
 export interface Category {
   id: string;
+  /** 随机出现的相对权重，0 表示仅手动点播。 */
   weight: number;
   noMirror?: boolean;
   actions: string[];

@@ -13,12 +13,23 @@ import { fileURLToPath } from 'node:url';
 import {
   isEventAnim,
   nextWorkStatusAnim,
+  pickCategoryAction,
   pickSleepSet,
   pickSlot,
   poolIncludes,
   rollKind,
   slotIncludes,
 } from './pickers.ts';
+
+test('随机动作跳过零权重分类，没有自动动作时回到待机', () => {
+  const manual = { id: '文字', weight: 0, noMirror: true, actions: ['是啊，吃什么', '深度思考碎碎念'] };
+  const automatic = { id: '小动作', weight: 30, actions: ['悠闲哼歌'] };
+  const idle = ['待机呼吸休闲'];
+  for (const facing of ['left', 'right']) {
+    assert.equal(pickCategoryAction([manual, automatic], idle, facing, '').name, '悠闲哼歌');
+    assert.equal(pickCategoryAction([manual], idle, facing, '').name, '待机呼吸休闲');
+  }
+});
 
 describe('pickSleepSet —— 睡觉动作整套随机', () => {
   const sets = [

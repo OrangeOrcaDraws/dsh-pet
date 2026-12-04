@@ -26,11 +26,11 @@ const ANIMATIONS = {
   },
   categories: [
     { id: '玩魔方', actions: ['原地专心玩魔方'] },
-    { id: '文字类', noMirror: true, actions: ['举牌文字'] },
+    { id: '文字类', weight: 0, noMirror: true, actions: ['是啊，吃什么', '深度思考碎碎念'] },
   ],
   events: {
     balance: ['看钱包'],
-    whisper: ['深度思考碎碎念'],
+    whisper: ['碎碎念-发呆碎碎念'],
     workStatus: [
       ['档位0-A', '档位0-B'], // 数组槽位：候选多个
       '档位1', // 单候选
@@ -63,9 +63,10 @@ describe('animationNames —— 菜单可点动画 + 玩法自带动画', () => 
       '点击回应-开心跃动', // clicks
       '原地漂浮踏步', // moves.actions[].name
       '原地专心玩魔方', // categories[].actions
-      '举牌文字', // noMirror 分类照样可点播
+      '是啊，吃什么', // 仅手动播放的分类照样可点播
+      '深度思考碎碎念',
       '看钱包', // events.balance
-      '深度思考碎碎念', // events.whisper
+      '碎碎念-发呆碎碎念', // events.whisper
       '档位0-A', // events.workStatus 数组槽位展平
       '档位0-B',
       '档位1',

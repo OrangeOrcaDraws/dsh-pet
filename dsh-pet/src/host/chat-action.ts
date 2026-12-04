@@ -8,7 +8,7 @@
 import { ANIMATION_LABELS } from '../shared/menu/labels.ts';
 
 /**
- * 对话联动可用的动作：`animations.categories` 下全部动作（去重，保持配置顺序）。
+ * 对话联动可用的动作：`animations.categories` 下可自动播放的动作（去重，保持配置顺序）。
  *
  * 与 animationNames 分开：待机 / 转向 / 拖拽 / 点击 / 移动 / 事件动画不参与对话联动。
  *
@@ -21,8 +21,8 @@ export function chatActionNames(animations: unknown): string[] {
   const out: string[] = [];
   for (const category of a.categories) {
     if (!category || typeof category !== 'object') continue;
-    const actions = (category as { actions?: unknown }).actions;
-    if (!Array.isArray(actions)) continue;
+    const { actions, weight } = category as { actions?: unknown; weight?: unknown };
+    if (weight === 0 || !Array.isArray(actions)) continue;
     for (const name of actions) {
       // 与 animationNames 同一口径：非字符串与空串一律丢弃
       if (typeof name !== 'string' || name === '') continue;

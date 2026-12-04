@@ -2,7 +2,7 @@
  * 对话动作联动的纯逻辑测试：名单范围、注入提示词的文案、回复标记的解析。
  *
  * 三条契约：
- *   1. 名单只取 `animations.categories`，待机 / 转向 / 拖拽 / 点击 / 移动 / 事件动画一律不进；
+ *   1. 名单只取 `animations.categories` 下可自动播放的动作；
  *   2. 指令与配图同句式（可选、按语境挑、没有合适的就不写），并且把每个名字都列出来；
  *   3. 解析剥掉所有动作标记（无效名称也剥），只采纳白名单内第一个。
  *
@@ -25,17 +25,17 @@ const ANIMATIONS = {
   },
   categories: [
     { id: '玩魔方', actions: ['原地专心玩魔方'] },
-    { id: '文字类', noMirror: true, actions: ['举牌文字'] },
+    { id: '文字类', weight: 0, noMirror: true, actions: ['是啊，吃什么', '深度思考碎碎念'] },
   ],
   events: {
     balance: ['看钱包'],
-    whisper: ['深度思考碎碎念'],
+    whisper: ['碎碎念-发呆碎碎念'],
     workStatus: [['档位0-A', '档位0-B'], '档位1'],
   },
 };
 
 describe('chatActionNames —— 对话联动的动作范围（只有 categories）', () => {
-  test('取 categories 下全部动作，去重且保持配置顺序', () => {
+  test('取 categories 下可自动播放的动作，去重且保持配置顺序', () => {
     const names = chatActionNames({
       idle: ['待机'],
       categories: [
@@ -47,7 +47,7 @@ describe('chatActionNames —— 对话联动的动作范围（只有 categories
     assert.deepEqual(names, ['甲', '乙', '丙']);
   });
 
-  test('不含待机 / 转向 / 拖拽 / 点击 / 移动 / 事件动画', () => {
+  test('不含待机 / 转向 / 拖拽 / 点击 / 移动 / 事件动画及仅手动点播的动作', () => {
     const names = chatActionNames(ANIMATIONS);
     for (const excluded of [
       '待机呼吸休闲',
@@ -56,11 +56,13 @@ describe('chatActionNames —— 对话联动的动作范围（只有 categories
       '点击回应-开心跃动',
       '原地漂浮踏步',
       '看钱包',
+      '碎碎念-发呆碎碎念',
+      '是啊，吃什么',
       '深度思考碎碎念',
     ]) {
       assert.equal(names.includes(excluded), false, excluded + ' 不应进入对话动作范围');
     }
-    assert.deepEqual(names, ['原地专心玩魔方', '举牌文字']);
+    assert.deepEqual(names, ['原地专心玩魔方']);
   });
 
   test('非法输入 → 空名单（不抛错，开关关闭时的实际路径）', () => {
