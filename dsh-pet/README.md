@@ -25,7 +25,7 @@ Run these commands from the inner `dsh-pet` directory, which contains `package.j
 
 - Right-click the pet to open **Animations**, **Chat**, **Idle Chatter**, **Check Balance**, **Check Weather**, and **To-dos**.
 - Open **Pet Settings** in Harness to resize the pet in pixels or as a percentage of screen width, change its starting corner, and edit its persona.
-- The plugin includes 8 custom English DeepSeek-chan stickers, enabled by default for chat and idle chatter.
+- The plugin includes 20 custom English DeepSeek-chan stickers, enabled by default for chat and idle chatter.
 - Chat and idle chatter use the configured model. Balance checks depend on your provider.
 
 ## Standalone desktop mode

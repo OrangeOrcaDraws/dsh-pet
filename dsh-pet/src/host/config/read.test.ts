@@ -57,7 +57,7 @@ function withPaths(seed: (paths: ConfigPaths) => void): void {
 }
 
 describe('readDefaultConfig', () => {
-  test('the bundled pet starts in Harness only, with all eight English stickers enabled', () => {
+  test('the bundled pet starts in Harness only, with all twenty English stickers enabled', () => {
     withPaths((paths) => {
       paths.defaultFile = fileURLToPath(new URL('../../../assets/config.jsonc', import.meta.url));
 
@@ -72,7 +72,7 @@ describe('readDefaultConfig', () => {
         assert.equal(config.chatImageEnabled, true);
         const pool = readMemePool(config.memes, [join(dirname(paths.defaultFile), 'memes')]);
         const stickerIds = [...MEME_LABELS.keys()];
-        assert.equal(stickerIds.length, 8);
+        assert.equal(stickerIds.length, 20);
         assert.deepEqual(Object.keys(config.memes as object), stickerIds);
         assert.deepEqual(
           pool.map(({ name }) => name),

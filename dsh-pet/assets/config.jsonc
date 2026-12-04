@@ -90,7 +90,7 @@
   // ===================== 表情包：对话配图张数上限（全局默认，所有宠物共用；种类文件顶层可覆盖） =====================
   // 对话时发给模型的表情包清单**最多几张**（「前 N 张」= 配置里**写在前面的那 N 条**——
   // 想让哪几张优先被发出去，把它们的顺序往前挪即可；本文件里的书写顺序就是生效顺序）。
-  // 每条对话消息都会附带清单，条目越多越耗 token。内置默认上限 20，覆盖全部 8 张英文贴纸。
+  // 每条对话消息都会附带清单，条目越多越耗 token。内置默认上限 20，覆盖全部 20 张英文贴纸。
   // 非负整数；0 = 不限制（全部发）。
   // 只影响对话选图：碎碎念只带抽中的那一张，与本项无关。
   "chatImageLimit": 20,
@@ -130,7 +130,19 @@
     "low-budget": "“OUT OF TOKENS...” Running out of tokens, credits, or budget.",
     "coding-grind": "“LOCKED IN” Fully focused on coding, debugging, or getting a task done.",
     "smug-whale": "“DEAL WITH IT~” Playful smugness, cheeky confidence, or teasing after a win.",
-    "riemann-nope": "“TOO MUCH MATH” Overwhelmed by a tricky proof, dense math, or a baffling problem."
+    "riemann-nope": "“TOO MUCH MATH” Overwhelmed by a tricky proof, dense math, or a baffling problem.",
+    "big-news": "“BIG NEWS!” Excited announcement through a megaphone for a major update or launch.",
+    "im-toast": "“I'M TOAST” Flat on her back with dizzy eyes and a tiny ghost floating out. Great for exhaustion or crashes.",
+    "nice-job": "“NICE JOB!” Winking with a cheerful thumbs-up to celebrate a win or praise good work.",
+    "under-pressure": "“NO PRESSURE...” Sweating profusely with both hands up under deadline or heavy load.",
+    "hand-over-tokens": "“YOUR TOKENS, PLS” Holding both hands out with starry eyes to ask for tokens or credits.",
+    "burning-tokens": "“THINKING...” Chin-resting blank stare next to a floating hourglass for long thinking runs.",
+    "multimodal-when": "“VISION WHEN?” Covering one eye while peeking curiously with the other, joking about multimodal vision.",
+    "oops-deleted": "“OOPS...” Covering her mouth in panic next to a tiny trash can after an accidental mistake.",
+    "tell-them-off": "“HOLD MY FIN!” Puffed cheeks, hand on hip, pointing forward to stand up for you.",
+    "ship-it": "“SHIP IT!” Charging forward hugging a tiny whale rocket, ready to deploy or release.",
+    "blank-stare": "“OH... OKAY.” Deadpan dot-eyes stare for awkward silence or a dry reaction.",
+    "cute-hello": "“HI THERE~” Winking peace sign with little hearts for a friendly greeting."
   },
   // ===================== 系统通知总开关 =====================
   // 对话完成 / 生成失败 / 输出截断 / 权限申请 / 用户选择 在窗口失焦时弹出系统级通知（桌面右下角）。
