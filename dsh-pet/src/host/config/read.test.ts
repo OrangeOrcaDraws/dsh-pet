@@ -7,8 +7,12 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { isDesktopVisible, isWebVisible } from '../../shared/config.ts';
+import { MEME_LABELS } from '../../shared/menu/labels.ts';
+import { limitPool, readMemePool } from '../memes.ts';
 import type { ConfigPaths } from './constants.ts';
 import { readAllConfig, readDefaultConfig } from './read.ts';
 
@@ -53,6 +57,46 @@ function withPaths(seed: (paths: ConfigPaths) => void): void {
 }
 
 describe('readDefaultConfig', () => {
+  test('the bundled pet starts in Harness only, with all eight English stickers enabled', () => {
+    withPaths((paths) => {
+      paths.defaultFile = fileURLToPath(new URL('../../../assets/config.jsonc', import.meta.url));
+
+      for (const config of [readDefaultConfig(paths), readAllConfig(paths).main]) {
+        const pets = config.pets;
+        assert.ok(Array.isArray(pets));
+        assert.equal(pets.length, 1);
+        assert.equal(pets[0].display, 'web');
+        assert.equal(isWebVisible(pets[0].display), true);
+        assert.equal(isDesktopVisible(pets[0].display), false);
+        assert.equal(config.whisperImageEnabled, true);
+        assert.equal(config.chatImageEnabled, true);
+        const pool = readMemePool(config.memes, [join(dirname(paths.defaultFile), 'memes')]);
+        const stickerIds = [...MEME_LABELS.keys()];
+        assert.equal(stickerIds.length, 8);
+        assert.deepEqual(Object.keys(config.memes as object), stickerIds);
+        assert.deepEqual(
+          pool.map(({ name }) => name),
+          stickerIds,
+        );
+        assert.deepEqual(limitPool(pool, Number(config.chatImageLimit)), pool);
+      }
+
+      writeFileSync(
+        paths.userFile,
+        JSON.stringify({
+          pets: [{ id: 'main', name: 'DeepSeek-chan', display: 'both' }],
+          whisperImageEnabled: false,
+          chatImageEnabled: false,
+        }),
+      );
+      const configured = readAllConfig(paths).main;
+      assert.ok(Array.isArray(configured.pets));
+      assert.equal(configured.pets[0].display, 'both');
+      assert.equal(configured.whisperImageEnabled, false);
+      assert.equal(configured.chatImageEnabled, false);
+    });
+  });
+
   test('返回包内默认：用户层改过的字段不影响它，成品配置才叠用户层', () => {
     withPaths((paths) => {
       writeFileSync(paths.defaultFile, JSON.stringify(BASE));

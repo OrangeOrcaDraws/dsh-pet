@@ -128,7 +128,7 @@ export function mountContextMenu(opts: {
           thumb.src = node.thumb;
           thumb.alt = '';
           thumb.draggable = false;
-          // 菜单面板可滚动：可视区外的图不必立刻下载（27 张原图共约 4.6MB）。
+          // 菜单面板可滚动：可视区外的图不必立刻下载。
           thumb.loading = 'lazy';
           thumb.decoding = 'async';
           item.appendChild(thumb);

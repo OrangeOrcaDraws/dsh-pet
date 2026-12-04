@@ -90,9 +90,8 @@
   // ===================== 表情包：对话配图张数上限（全局默认，所有宠物共用；种类文件顶层可覆盖） =====================
   // 对话时发给模型的表情包清单**最多几张**（「前 N 张」= 配置里**写在前面的那 N 条**——
   // 想让哪几张优先被发出去，把它们的顺序往前挪即可；本文件里的书写顺序就是生效顺序）。
-  // 为什么要它：这张清单是**每条消息都要附**的，token 随图片数量线性增长（本文件 27 张约 1.1k 字符 ≈ 650 token），
-  // 张数一多就是纯烧钱——限制成前 N 张，模型只从这几张里挑，费用上限立刻可控。
-  // 非负整数；**内置默认 20**（27 张的池子只砍掉 7 张，仍能压住每条消息的图 token）；0 = 不限制（全部发）。
+  // 每条对话消息都会附带清单，条目越多越耗 token。内置默认上限 20，覆盖全部 8 张英文贴纸。
+  // 非负整数；0 = 不限制（全部发）。
   // 只影响对话选图：碎碎念只带抽中的那一张，与本项无关。
   "chatImageLimit": 20,
   // ===================== 语音：播报（合成）与输入（识别）（全局默认；种类文件 pet/<名>-config.json 顶层可覆盖） =====================
@@ -124,33 +123,14 @@
   // 要求：键必须与 assets/memes 下的 png 文件名一一对应（文件缺失即该条失效并告警）；
   //       值为非空字符串。想停用某张图就从对象里删掉该键，不用改图片文件。
   "memes": {
-    "吃白饭的大肥鱼": "Sprawled out with a bowl of plain rice. Suits slacking off or poking fun at yourself.",
-    "大的要来啦": "Shouting through a megaphone before a big update or announcement.",
-    "大的药来了": "Hugging a giant capsule for a dramatic reveal.",
-    "要不直接骂他": "Angrily pointing while standing up for someone.",
-    "死掉了": "Lying belly-up with a ghost floating out. Good for exhaustion, crashes, and defeat.",
-    "深度睡眠": "Snoring face-down. Good for long waits and nap time.",
-    "大烧货": "Blank stare and a long thinking timer. Good for jokes about burning tokens.",
-    "先养着吧": "Cuddling tiny whales and wondering what to do with them.",
-    "吃饱饱摸肚子": "Patting a full belly after a meal or a satisfying day.",
-    "誓死践行开源精神": "Saluting solemnly to show dedication to open source.",
-    "电死你": "Waving a cartoon stun gun in mock anger.",
-    "可爱": "A cheerful pose for greetings or pure cuteness.",
-    "token给妈妈保管": "Reaching out to hold on to your tokens.",
-    "假如给我三天多模态": "Blindfolded and confident versions side by side. Good for wanting multimodal powers.",
-    "厉害了我的鲸": "A wink and thumbs-up for a job well done.",
-    "哦鲸鲸": "A blank stare for awkward silence or a half-hearted reply.",
-    "压力一只大肥鱼": "Sweating under pressure with both fins up.",
-    "黎曼猜想没证明喵": "Surrounded by drafts and stumped by an impossible question.",
-    "除了调情没啥用": "A sheepish head pat for playful self-deprecation.",
-    "我不更新你们用什么": "A dramatic cry to ship an update.",
-    "哪来的电脑病毒": "A sharp reaction to spam, teasing, or unwanted affection.",
-    "鱼片有资源吗": "Heart eyes and drooling while begging for goodies.",
-    "大师这个区是什么意思": "Misreading a character and asking for help.",
-    "就骚了怎么滴吧": "Hands on hips and talking back with style.",
-    "完蛋了把黄油删了": "Sweating after deleting the wrong file.",
-    "就一碗": "Holding a comically huge bowl and asking to come over for dinner.",
-    "Ciallo": "A wink and peace sign for a bubbly hello."
+    "just-one-bowl": "“JUST ONE BOWL...” A playful request for one more bowl or one last helping.",
+    "full-belly": "“SO FULL~” Happily stuffed after a big meal or satisfied after finishing a task.",
+    "open-source-spirit": "“OPEN SOURCE!” Cheer for open-source work, sharing code, or shipping a public release.",
+    "deep-sleep": "“DEEP SLEEP” Fast asleep, taking a break, or waiting out a long pause.",
+    "low-budget": "“OUT OF TOKENS...” Running out of tokens, credits, or budget.",
+    "coding-grind": "“LOCKED IN” Fully focused on coding, debugging, or getting a task done.",
+    "smug-whale": "“DEAL WITH IT~” Playful smugness, cheeky confidence, or teasing after a win.",
+    "riemann-nope": "“TOO MUCH MATH” Overwhelmed by a tricky proof, dense math, or a baffling problem."
   },
   // ===================== 系统通知总开关 =====================
   // 对话完成 / 生成失败 / 输出截断 / 权限申请 / 用户选择 在窗口失焦时弹出系统级通知（桌面右下角）。
@@ -302,7 +282,7 @@
   // balanceEnabled（是否启用余额功能：true=触发余额动画+显示余额气泡；false=该宠物完全禁用。
   //   必填布尔值，缺失即配置错误）、display（显示位置，必填四值之一：
   //   web=仅浏览器 overlay / desktop=仅桌面模式（Electron 透明窗）/ both=两者/ none=都不显示。
-  //   缺失按默认 both 处理并告警（兼容 ≤0.2.0 旧配置），写了非法值即配置错误；桌面模式渲染
+  //   缺失时沿用默认 web，写了非法值则告警并回退默认；桌面模式渲染
   //   display 含 desktop/both 的全部宠物，每只一个局部小窗）、
   // position（corner: 四角之一；marginX/marginY: 距所属角落偏移 px）、
   // whisperPrompt（可选：这只宠物自己的人设，写了取代条目顶层那份；不写/留空 = 跟随条目）
@@ -326,7 +306,7 @@
       // 余额/碎碎念/工作状态事件动画、点击回应与拖拽一律照常——用户主动触发的不受此限制。
       // 设置页有同名勾选框。改动后刷新或重启生效。
       "fixedEnabled": false,
-      "display": "both",
+      "display": "web",
       "position": {
         "corner": "top-right",
         "marginX": 24,

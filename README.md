@@ -27,12 +27,12 @@ dsh plugin --profile desktop add "file:$PWD"
 dsh plugin --profile web add "file:$PWD"
 ```
 
-Reopen Desktop or start `dsh web`. The pet starts in the upper-right corner. Open **Pet Settings** in Harness to adjust its size, position, and behavior.
+Reopen Desktop or start `dsh web`. One pet starts in the upper-right corner of the Harness window. The plugin includes 8 custom English DeepSeek-chan stickers, enabled by default for chat and idle chatter. Open **Pet Settings** to change the display location or turn off automatic stickers.
 
 ## Run on its own
 
-From the same directory, run `npm run standalone`. Right-click the pet and select **Open Settings** to set up a model for chat and idle chatter. The standalone app stores its model settings locally.
+Set the pet to **Desktop Only** or **Browser and Desktop** before running `npm run standalone`. See the [standalone setup](dsh-pet/README.md#standalone-desktop-mode) if you are starting without a Harness profile.
 
 See the [plugin README](dsh-pet/README.md) for standalone options and development commands. The [upstream install notes](INSTALL.md) cover other installation methods.
 
-[MIT License](LICENSE) · Original project and assets by [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)
+[MIT License](LICENSE) · Original project and base assets by [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet). English stickers created for this fork.

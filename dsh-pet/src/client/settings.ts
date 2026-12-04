@@ -207,8 +207,8 @@ export function makePetConfigSection(
     // 一级右键菜单的选显与顺序（条目级）：空数组 = 默认，随「保存」整包写入。
     const [menu, setMenu] = useState<readonly string[]>([]);
     // 表情包配图开关（全局）：切换只改本地状态，随「保存」一起提交。
-    const [whisperImage, setWhisperImage] = useState(false);
-    const [chatImage, setChatImage] = useState(false);
+    const [whisperImage, setWhisperImage] = useState(true);
+    const [chatImage, setChatImage] = useState(true);
     // 对话动作联动开关（全局）：同上，随「保存」一起提交；初值仅占位，加载成功后由成品值覆盖。
     const [chatAnimation, setChatAnimation] = useState(true);
     // 抛掷锁定开关（全局）：切换只改本地状态，随「保存」一起提交。

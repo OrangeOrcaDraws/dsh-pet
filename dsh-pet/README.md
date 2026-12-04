@@ -25,9 +25,16 @@ Run these commands from the inner `dsh-pet` directory, which contains `package.j
 
 - Right-click the pet to open **Animations**, **Chat**, **Idle Chatter**, **Check Balance**, **Check Weather**, and **To-dos**.
 - Open **Pet Settings** in Harness to resize the pet in pixels or as a percentage of screen width, change its starting corner, and edit its persona.
+- The plugin includes 8 custom English DeepSeek-chan stickers, enabled by default for chat and idle chatter.
 - Chat and idle chatter use the configured model. Balance checks depend on your provider.
 
 ## Standalone desktop mode
+
+The bundled pet starts in Harness only. For standalone use, set its display location to **Desktop Only** or **Browser and Desktop**. Without a Harness profile, create `$DSH_HOME/dsh-pet/main-config.jsonc` (`~/.dsh/dsh-pet/main-config.jsonc` when `DSH_HOME` is unset) with this configuration. If the file already exists, change the existing pet’s `display` field to `"desktop"`.
+
+```json
+{ "pets": [{ "id": "main", "name": "DeepSeek-chan", "display": "desktop" }] }
+```
 
 ```sh
 npm run standalone
@@ -55,4 +62,4 @@ npm run build
 
 The build writes the entry points and type declarations to `lib/` and the shared renderer bundle to `runtime/electron-helper/shared-core.js`.
 
-[MIT License](LICENSE) · Original project and assets by [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)
+[MIT License](LICENSE) · Original project and base assets by [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet). English stickers created for this fork.
