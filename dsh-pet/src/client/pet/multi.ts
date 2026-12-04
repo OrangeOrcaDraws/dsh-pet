@@ -125,7 +125,7 @@ export function createPetMulti(
         const main = (merged as { main?: Record<string, unknown> } | null)?.main;
         // 形状校验：响应异常时显式抛错，绝不用空列表清空已有宠物。
         if (typeof main !== 'object' || main === null) {
-          throw new Error('配置响应不是成品聚合（host 版本不匹配？）');
+          throw new Error('The host configuration response is invalid. Check the Harness version.');
         }
         // 点击音效开关只读 main 条目，非 true 一律静音。
         setClickSoundEnabled(main.clickSoundEnabled === true);

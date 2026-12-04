@@ -78,7 +78,7 @@ async function switchDisplay(deps: MenuActionDeps, display: string): Promise<voi
     if (!response.ok) throw new Error('pet-display HTTP ' + response.status);
     const body = (await response.json()) as Record<string, unknown>;
     // 业务失败是 HTTP 200 + {ok:false, reason}：只看状态码会把失败体当成成品聚合。
-    if (body.ok === false) throw new Error('pet-display 被拒：' + String(body.reason ?? ''));
+    if (body.ok === false) throw new Error('Pet display change rejected: ' + String(body.reason ?? ''));
     // 响应体就是改动后的成品聚合，必须交给容器；否则会再拉一次 GET /config，可能拿到旧值。
     deps.applyMerged(body as Record<string, Record<string, unknown>>);
   } catch (error) {

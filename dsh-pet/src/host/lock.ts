@@ -164,7 +164,7 @@ export class LockStore {
     if (rec !== null) {
       if (provided && provided === rec.lockId) return { ok: true };
       if (!provided) {
-        return { ok: false, reason: 'lock-required', message: '这只桌宠正被占用，必须带 lock=<lockId>' };
+        return { ok: false, reason: 'lock-required', message: 'The pet is busy. Provide lock=<lockId>.' };
       }
       return { ok: false, reason: 'lock-lost', cause: 'unknown', message: CAUSE_TEXT.unknown };
     }
@@ -183,7 +183,7 @@ export class LockStore {
   acquire(args: { petId: string; lockId?: unknown; ttl?: unknown }): LockAcquireDecision {
     const { petId } = args;
     const renewId = normalizeLockId(args.lockId);
-    if (renewId === null) return { ok: false, reason: 'bad-request', message: 'lockId 必须是字符串' };
+    if (renewId === null) return { ok: false, reason: 'bad-request', message: 'lockId must be a string' };
     const rec = this.current(petId);
 
     if (renewId) {
@@ -201,7 +201,7 @@ export class LockStore {
     }
 
     if (rec !== null) {
-      return { ok: false, reason: 'locked', expiresAt: rec.expiresAt, message: '这只桌宠已被占用' };
+      return { ok: false, reason: 'locked', expiresAt: rec.expiresAt, message: 'The pet is busy' };
     }
     const ttl = normalizeLockTtl(args.ttl, LOCK_DEFAULT_TTL_MS);
     if (ttl === null) return { ok: false, reason: 'bad-request', message: TTL_TEXT };
@@ -224,12 +224,12 @@ export class LockStore {
     const { petId } = args;
     const force = args.force === true;
     const releaseId = normalizeLockId(args.lockId);
-    if (releaseId === null) return { ok: false, reason: 'bad-request', message: 'lockId 必须是字符串' };
+    if (releaseId === null) return { ok: false, reason: 'bad-request', message: 'lockId must be a string' };
     if (force && releaseId) {
-      return { ok: false, reason: 'bad-request', message: 'lockId 与 force 只能给一个' };
+      return { ok: false, reason: 'bad-request', message: 'Provide either lockId or force' };
     }
     if (!force && !releaseId) {
-      return { ok: false, reason: 'bad-request', message: 'lockId 或 force 必须给一个' };
+      return { ok: false, reason: 'bad-request', message: 'Provide a lockId or force' };
     }
     const rec = this.current(petId);
     if (rec === null) return { ok: true, petId, released: false }; // 幂等：没有锁可撤

@@ -235,9 +235,9 @@ function landingPage(port: number): string {
     ? pets
         .map((pet) => `<li>${escapeHtml(String(pet.name ?? pet.id))}（${escapeHtml(String(pet.display))}）</li>`)
         .join('')
-    : '<li>（未读到宠物，检查配置文件）</li>';
+    : '<li>No pets found. Check the configuration file.</li>';
   return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>dsh-pet</title>
+<html lang="en"><head><meta charset="utf-8"><title>dsh-pet</title>
 <style>
   body{font:14px/1.7 "Segoe UI",system-ui,sans-serif;margin:0;padding:32px;background:#f6f8fa;color:#1f2328}
   main{max-width:720px;margin:0 auto;background:#fff;border:1px solid #d0d7de;border-radius:12px;padding:28px 32px}
@@ -246,16 +246,16 @@ function landingPage(port: number): string {
   ul{margin:6px 0;padding-left:20px} a{color:#0969da}
 </style></head>
 <body><main>
-  <h1>dsh-pet 桌宠</h1>
-  <div class="sub">版本 ${escapeHtml(String(info.version))} · 端口 ${port}</div>
-  <h2>宠物</h2><ul>${petLines}</ul>
-  <h2>配置文件</h2>
+  <h1>dsh-pet Desktop Pet</h1>
+  <div class="sub">Version ${escapeHtml(String(info.version))} · Port ${port}</div>
+  <h2>Pets</h2><ul>${petLines}</ul>
+  <h2>Configuration</h2>
   <p><code>${escapeHtml(String(info.configFile))}</code></p>
-  <p>改完配置后从托盘退出、重新打开应用即可生效（本模式没有「重载配置」菜单）。</p>
-  <h2>AI 设置</h2>
-  <p>AI 模型与密钥的配置页需要令牌，请<strong>右键桌宠 →「打开 AI 设置」</strong>，会直接打开已授权的页面。</p>
-  <h2>状态</h2>
-  <p><a href="/health">/health</a> · <a href="/standalone-ai/">配置页（未授权时读写会返回 403）</a></p>
+  <p>To apply changes to the configuration file, quit from the tray and reopen the app.</p>
+  <h2>Model Settings</h2>
+  <p>To open model settings with the required access token, <strong>right-click the pet and select Open Settings</strong>.</p>
+  <h2>Status</h2>
+  <p><a href="/health">/health</a> · <a href="/standalone-ai/">Settings (requires authorization)</a></p>
 </main></body></html>`;
 }
 

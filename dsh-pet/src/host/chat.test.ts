@@ -23,7 +23,7 @@ const POOL: MemeEntry[] = [
 
 describe('extractChatImage —— 模型选图的采纳与剥离', () => {
   test('命中池内 → 保留正文、返回图片名、剥离标记', () => {
-    const r = extractChatImage('今天好累啊，我先瘫了\n[图:死掉了]', POOL);
+    const r = extractChatImage('今天好累啊，我先瘫了\n[image:死掉了]', POOL);
     assert.equal(r.text, '今天好累啊，我先瘫了');
     assert.equal(r.image, '死掉了');
   });
@@ -75,9 +75,9 @@ describe('extractChatImage —— 模型选图的采纳与剥离', () => {
 describe('memeCatalog —— 给模型看的候选清单', () => {
   test('一行一张：名称 + 冒号 + 描述，供模型按语境挑选', () => {
     const cat = memeCatalog(POOL);
-    assert.ok(cat.includes('- 可爱：卖萌立绘'));
-    assert.ok(cat.includes('- 死掉了：累瘫阵亡'));
-    assert.ok(cat.includes('- 就一碗：蹭饭大碗'));
+    assert.ok(cat.includes('- 可爱: 卖萌立绘'));
+    assert.ok(cat.includes('- 死掉了: 累瘫阵亡'));
+    assert.ok(cat.includes('- 就一碗: 蹭饭大碗'));
     assert.equal(cat.split('\n').length, POOL.length);
   });
 });

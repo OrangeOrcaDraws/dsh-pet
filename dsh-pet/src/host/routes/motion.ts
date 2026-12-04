@@ -154,7 +154,10 @@ export async function handleMotionRoutes(deps: PetRouteDeps, input: RouteInput):
       }
       const snap = pose.get(who.petId);
       if (snap === undefined) {
-        return failResult('pose-unavailable', '还没收到过这只宠物的桌面端实况（桌面端没起来，或刚重启还没来得及上报）');
+        return failResult(
+          'pose-unavailable',
+          'No desktop position has been reported for this pet. Open the desktop pet or wait for it to finish starting.',
+        );
       }
       return okResult({ ok: true, petId: who.petId, ...snap });
     } catch (e) {

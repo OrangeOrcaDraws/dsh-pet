@@ -81,9 +81,9 @@ describe('chatActionNames —— 对话联动的动作范围（只有 categories
 describe('actionInstruction —— 注入 user 正文的动作指令', () => {
   test('与配图同句式：可选、按语境挑、没有合适的就不写', () => {
     const text = actionInstruction(['优雅女仆舞']);
-    assert.ok(text.includes('[动作]'), '必须有 [动作] 段');
-    assert.ok(text.includes('挑最贴合当前语境的'), '要按语境挑，不是随机抽');
-    assert.ok(text.includes('没有合适的就完全不要写这个标记'), '不强选');
+    assert.ok(text.includes('[Animations]'), '必须有 [Animations] 段');
+    assert.ok(text.includes('best fits your reply'), '要按语境挑，不是随机抽');
+    assert.ok(text.includes('Omit the tag if none fits'), '不强选');
   });
 
   test('每个名字各占一行（与配图清单同款）', () => {
@@ -95,8 +95,8 @@ describe('actionInstruction —— 注入 user 正文的动作指令', () => {
 
   test('标记格式与解析一致：另起一行写 [动作:名称]', () => {
     const text = actionInstruction(['优雅女仆舞']);
-    assert.ok(text.includes('[动作:名称]'));
-    assert.ok(text.includes('名称原样照抄'));
+    assert.ok(text.includes('[action:ID]'));
+    assert.ok(text.includes('exact ID'));
   });
 });
 
@@ -104,7 +104,7 @@ describe('extractChatAction —— 动作标记的采纳与剥离', () => {
   const NAMES = ['优雅女仆舞', '原地小憩沉眠', '轻快摇摆舞'];
 
   test('命中 → 剥掉标记、返回动作名', () => {
-    const r = extractChatAction('好呀～看我转一圈！\n[动作:轻快摇摆舞]', NAMES);
+    const r = extractChatAction('好呀～看我转一圈！\n[action:轻快摇摆舞]', NAMES);
     assert.equal(r.text, '好呀～看我转一圈！');
     assert.equal(r.action, '轻快摇摆舞');
   });

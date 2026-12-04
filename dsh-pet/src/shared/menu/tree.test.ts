@@ -8,16 +8,16 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildMoreBranch, isSleepAllowedAction, readMenuItems } from './tree.ts';
+import { buildMoreBranch, isSleepAllowedAction, leaf, readMenuItems } from './tree.ts';
 
-describe('isSleepAllowedAction —— 睡着时仍然放行的动作', () => {
-  test('睡觉 / 起来 / 维护类 / 第三方菜单项放行', () => {
+describe('isSleepAllowedAction —— 睡着时仍然放行的Animations', () => {
+  test('Sleep / Wake Up / 维护类 / 第三方菜单项放行', () => {
     for (const action of ['sleep', 'wake', 'home', 'set-display', 'reload', 'third-party']) {
       assert.equal(isSleepAllowedAction(action), true, action + ' 应放行');
     }
   });
 
-  test('打扰类一律不放行（对话 / 碎碎念 / 余额 / 待办 / 动作点播）', () => {
+  test('打扰类一律不放行（Chat / Idle Chatter / Balance / 待办 / Animations点播）', () => {
     for (const action of ['chat', 'whisper', 'show-balance', 'todo']) {
       assert.equal(isSleepAllowedAction(action), false, action + ' 应被拒');
     }
@@ -26,19 +26,19 @@ describe('isSleepAllowedAction —— 睡着时仍然放行的动作', () => {
   });
 });
 
-describe('buildMoreBranch —— 「更多」：label 唯一平铺，重名收进 owner 子菜单', () => {
-  test('没有第三方项 → null（菜单里不出现空的「更多」）', () => {
+describe('buildMoreBranch —— 「More」：label 唯一平铺，重名收进 owner 子菜单', () => {
+  test('没有第三方项 → null（菜单里不出现空的「More」）', () => {
     assert.equal(buildMoreBranch([]), null);
   });
 
-  test('label 全局唯一 → 直接平铺在「更多」下，顺序 = 注册顺序', () => {
+  test('label 全局唯一 → 直接平铺在「More」下，顺序 = 注册顺序', () => {
     const items = [
       { owner: '状态桥', label: '今日积分' },
       { owner: '小游戏', label: '弹弓' },
     ];
     assert.deepEqual(buildMoreBranch(items), {
       id: 'more',
-      label: '更多',
+      label: 'More',
       children: [
         { label: '今日积分', action: 'third-party', owner: '状态桥' },
         { label: '弹弓', action: 'third-party', owner: '小游戏' },
@@ -46,14 +46,14 @@ describe('buildMoreBranch —— 「更多」：label 唯一平铺，重名收�
     });
   });
 
-  test('label 重名 → 每个 owner 在「更多」下各占一个子菜单，子项仍是原 label', () => {
+  test('label 重名 → 每个 owner 在「More」下各占一个子菜单，子项仍是原 label', () => {
     const items = [
       { owner: '插件A', label: '签到' },
       { owner: '插件B', label: '签到' },
     ];
     assert.deepEqual(buildMoreBranch(items), {
       id: 'more',
-      label: '更多',
+      label: 'More',
       children: [
         { label: '插件A', children: [{ label: '签到', action: 'third-party', owner: '插件A' }] },
         { label: '插件B', children: [{ label: '签到', action: 'third-party', owner: '插件B' }] },
@@ -70,7 +70,7 @@ describe('buildMoreBranch —— 「更多」：label 唯一平铺，重名收�
     ];
     assert.deepEqual(buildMoreBranch(items), {
       id: 'more',
-      label: '更多',
+      label: 'More',
       children: [
         {
           label: '插件A',
@@ -98,7 +98,7 @@ describe('buildMoreBranch —— 「更多」：label 唯一平铺，重名收�
     ];
     assert.deepEqual(buildMoreBranch(items), {
       id: 'more',
-      label: '更多',
+      label: 'More',
       children: [
         { label: '插件A', children: [{ label: '签到', action: 'third-party', owner: '插件A' }] },
         { label: '弹弓', action: 'third-party', owner: '小游戏' },
@@ -116,13 +116,19 @@ describe('buildMoreBranch —— 「更多」：label 唯一平铺，重名收�
     };
     assert.deepEqual(buildMoreBranch(readMenuItems(data, 'desktop')), {
       id: 'more',
-      label: '更多',
+      label: 'More',
       children: [{ label: '签到', action: 'third-party', owner: '插件B' }],
     });
     assert.deepEqual(buildMoreBranch(readMenuItems(data, 'web')), {
       id: 'more',
-      label: '更多',
+      label: 'More',
       children: [{ label: '签到', action: 'third-party', owner: '插件A' }],
     });
   });
+});
+
+test('built-in animations use English display labels and retain their playback IDs', () => {
+  assert.deepEqual(leaf('吃白饭'), { label: 'Eat White Rice', anim: '吃白饭' });
+  assert.deepEqual(leaf('写代码'), { label: 'Coding on Laptop', anim: '写代码' });
+  assert.deepEqual(leaf('custom-animation'), { label: 'custom-animation', anim: 'custom-animation' });
 });

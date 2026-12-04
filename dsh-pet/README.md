@@ -1,7 +1,58 @@
-# dsh-pet 🐾
+# dsh-pet · English Edition
 
-一只住在 DeepSeek Harness 里的桌面宠物，一百余个透明动画，可多开、能上桌面。
+English Edition fork of [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet) (MIT License)
 
-安装与完整文档：**<https://github.com/PC2005-cloud/dsh-pet>**
+DeepSeek-chan is an animated desktop companion for DeepSeek Harness Desktop, Harness Web, and standalone use. She can chat, act out your session’s progress, show balance and weather updates, and remind you about to-dos.
 
-许可：代码 MIT；素材禁止商用；二创在公开渠道须署名（同上链接）。
+## Build and install
+
+Use Node.js 22.12 or later, `pnpm` on your PATH, and DeepSeek Harness **0.2.2-rc.5** for the Desktop or Web profiles.
+
+```sh
+git clone https://github.com/OrangeOrcaDraws/dsh-pet.git
+cd dsh-pet/dsh-pet
+pnpm install --frozen-lockfile
+npm run build
+
+# Choose the profile you use. Open Desktop once and quit it before installing.
+dsh plugin --profile desktop add "file:$PWD"
+dsh plugin --profile web add "file:$PWD"
+```
+
+Run these commands from the inner `dsh-pet` directory, which contains `package.json` and the built `lib/` folder. Restart Desktop or `dsh web` after installing.
+
+## Use the pet
+
+- Right-click the pet to open **Animations**, **Chat**, **Idle Chatter**, **Check Balance**, **Check Weather**, and **To-dos**.
+- Open **Pet Settings** in Harness to resize the pet in pixels or as a percentage of screen width, change its starting corner, and edit its persona.
+- Chat and idle chatter use the configured model. Balance checks depend on your provider.
+
+## Standalone desktop mode
+
+```sh
+npm run standalone
+```
+
+This mode runs without Harness. It uses a compatible Electron executable for the desktop window. If Electron is already installed, set `DSH_PET_ELECTRON_PATH` to its executable, or run `npm run ensure:electron` to download it. Right-click the pet and choose **Open Settings** to configure a model provider and API key. To use a separate local data directory, set `DSH_HOME=/absolute/path` when you start the command. Quit from the system tray or press Ctrl+C in the terminal.
+
+## Development
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+| Path                          | Purpose                                                    |
+| ----------------------------- | ---------------------------------------------------------- |
+| `src/host/`                   | Harness integration, HTTP routes, and model calls          |
+| `src/client/`                 | Harness overlay, settings, and chat panel                  |
+| `src/shared/`                 | Shared menus, animation labels, bubbles, and configuration |
+| `src/standalone/`, `src/app/` | Standalone server, settings, and Electron app              |
+| `runtime/electron-helper/`    | Desktop pet window and system tray                         |
+| `assets/config.jsonc`         | Built-in pet, persona, and defaults                        |
+
+The build writes the entry points and type declarations to `lib/` and the shared renderer bundle to `runtime/electron-helper/shared-core.js`.
+
+[MIT License](LICENSE) · Original project and assets by [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)

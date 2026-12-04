@@ -16,7 +16,7 @@ const THREE = { 甲: '第一张', 乙: '第二张', 丙: '第三张' };
 describe('groupMemes —— 对话组怎么切', () => {
   test('开关关闭：对话组为空，全部落到其他', () => {
     const groups = groupMemes({ memes: THREE, chatImageEnabled: false, chatImageLimit: 2 });
-    assert.deepEqual(groups.chat, [], '开关关着就一张都不进对话');
+    assert.deepEqual(groups.chat, [], '开关关着就一张Hidden进Chat');
     assert.deepEqual(groups.other, ['甲', '乙', '丙']);
   });
 
@@ -78,10 +78,10 @@ describe('buildMemeBranch —— 菜单形状', () => {
   test('开关开启 + 分界：两级结构，组内每项都带图名与 whisper 动作', () => {
     const branch = buildMemeBranch({ memes: THREE, chatImageEnabled: true, chatImageLimit: 2 });
     assert.ok(branch, '有可用图时必须给出分支');
-    assert.equal(branch.label, '配图');
+    assert.equal(branch.label, 'Memes');
     assert.deepEqual(
       branch.children.map((group) => group.label),
-      ['纳入对话的配图', '其他'],
+      ['Available in Chat', 'Other'],
     );
     const leaves = leavesOf(branch);
     assert.deepEqual(
@@ -99,7 +99,7 @@ describe('buildMemeBranch —— 菜单形状', () => {
     assert.ok(branch);
     assert.deepEqual(
       branch.children.map((group) => group.label),
-      ['其他'],
+      ['Other'],
     );
     assert.equal(leavesOf(branch).length, 3);
   });
@@ -109,7 +109,7 @@ describe('buildMemeBranch —— 菜单形状', () => {
     assert.ok(branch);
     assert.deepEqual(
       branch.children.map((group) => group.label),
-      ['纳入对话的配图'],
+      ['Available in Chat'],
     );
   });
 

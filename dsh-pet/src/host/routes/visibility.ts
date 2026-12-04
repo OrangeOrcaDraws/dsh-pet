@@ -22,7 +22,7 @@ export async function handleVisibilityRoutes(deps: PetRouteDeps, input: RouteInp
     }
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return invalidJson();
     const visible = (parsed as { visible?: unknown }).visible;
-    if (typeof visible !== 'boolean') return failResult('bad-request', 'visible 必须是布尔');
+    if (typeof visible !== 'boolean') return failResult('bad-request', 'visible must be a boolean');
     const before = deps.pageVisibility.read().visible;
     deps.pageVisibility.set(visible);
     // 心跳约每 20s 一次：只有翻转才进 info，没变化只进 debug（默认不落盘），否则一天就是几千行噪音。

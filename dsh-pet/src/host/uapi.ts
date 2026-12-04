@@ -8,6 +8,7 @@
  */
 import { fetchJson } from './fetch-json.ts';
 import type { WeatherSnapshot } from './weather.ts';
+import { wmoText } from './wmo-code.ts';
 
 /** 端点：不带 city 时上游按客户端 IP 自动定位（实测比 ip-api 准，教育网 IP 能落到南昌）。 */
 const UAPI_URL = 'https://uapis.cn/api/v1/misc/weather?extended=true';
@@ -169,17 +170,19 @@ function toEnvironment(body: Record<string, unknown>, nowMs: number): UapiEnviro
     return null;
   }
   const apparentC = numOf(body.feels_like) ?? temperatureC;
+  const icon = numOf(body.weather_icon);
+  const code = icon === undefined ? undefined : WMO_BY_UAPI_ICON.get(icon);
   return {
     region: textOf(body.province) ?? '',
     city,
     weather: {
       city,
-      summary,
+      summary: /\p{Script=Han}/u.test(summary) ? wmoText(code ?? -1) : summary,
       temperatureC,
       apparentC,
       humidityPercent,
       windKph: windKphOf(textOf(body.wind_power)),
-      code: wmoOf(numOf(body.weather_icon)),
+      code: code ?? 3,
       observedAt: observedAtOf(body.report_time, nowMs),
     },
   };
@@ -191,12 +194,6 @@ function windKphOf(text: string | undefined): number {
   if (level === undefined || level === null) return 0;
   const index = Math.min(Number(level[1]), WIND_KPH_BY_LEVEL.length - 1);
   return WIND_KPH_BY_LEVEL[index] ?? 0;
-}
-
-/** 图标码 → WMO 码；表外一律按「阴」。 */
-function wmoOf(icon: number | undefined): number {
-  if (icon === undefined) return 3;
-  return WMO_BY_UAPI_ICON.get(icon) ?? 3;
 }
 
 /**

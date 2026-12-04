@@ -106,17 +106,17 @@ function tabButton(text, selected, onClick) {
 }
 
 function cornerLabel(corner) {
-  if (corner === 'top-left') return '左上角';
-  if (corner === 'top-right') return '右上角';
-  if (corner === 'bottom-left') return '左下角';
-  return '右下角';
+  if (corner === 'top-left') return 'Top Left';
+  if (corner === 'top-right') return 'Top Right';
+  if (corner === 'bottom-left') return 'Bottom Left';
+  return 'Bottom Right';
 }
 
 function displayLabel(display) {
-  if (display === 'web') return '仅浏览器';
-  if (display === 'desktop') return '仅桌面';
-  if (display === 'both') return '两者都显示';
-  return '都不显示';
+  if (display === 'web') return 'Browser Only';
+  if (display === 'desktop') return 'Desktop Only';
+  if (display === 'both') return 'Browser and Desktop';
+  return 'Hidden';
 }
 
 function clampNumber(value, min, max, fallback) {

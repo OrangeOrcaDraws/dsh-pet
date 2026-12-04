@@ -63,7 +63,7 @@ export function createPetLookup(deps: PetLookupInput) {
     if (lock.locked(petId)) return null;
     const text = refuseText(petId);
     if (text !== undefined) state.writePet(petId, 'say', { text, anim: false });
-    return failResult('sleeping', '桌宠正在睡觉，先叫醒它');
+    return failResult('sleeping', 'The pet is asleep. Wake it up first.');
   };
 
   /**
@@ -138,7 +138,7 @@ export function createPetLookup(deps: PetLookupInput) {
     // 一次查找同时给出「存在性」与「所属条目」（entry 即素材根，/chat 读记忆分桶要用）+ 条目配置
     // （/chat 取 chatMemoryRounds 要用）——调用方拿到的就是校验时那份快照里的值，不必再查一次。
     const found = findPetInstance(cfg(), petId);
-    if (!found) return fail('unknown-pet', '没有这只桌宠：' + petId);
+    if (!found) return fail('unknown-pet', 'Unknown pet: ' + petId);
     if (want !== null) {
       const mismatch = surfaceMismatch(found.pet, petId, want);
       if (mismatch) return { ok: false, res: mismatch };

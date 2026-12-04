@@ -8,6 +8,7 @@
 import { DISPLAY_HOTKEY_HINTS, DISPLAY_ORDER } from '../display-hotkey.ts';
 import { type Animations, type Category, type PetDisplay } from '../types.ts';
 import { MENU_LABELS } from './catalog.ts';
+import { ANIMATION_LABELS, CATEGORY_LABELS } from './labels.ts';
 import type { MenuBranch, MenuLeaf, MenuMoreItem, MenuNode } from './types.ts';
 
 /** 睡着时仍然放行的菜单动作：维护类、「叫醒它」本身，以及第三方菜单项。
@@ -21,10 +22,10 @@ export const isSleepAllowedAction = (action: string | undefined): boolean =>
 
 /** 四个显示位置的菜单文案；键是 {@link DISPLAY_ORDER} 的元素，顺序以那边为准。 */
 const DISPLAY_LABELS: Readonly<Record<PetDisplay, string>> = {
-  web: '仅网页',
-  desktop: '仅桌面',
-  both: '两者',
-  none: '都不',
+  web: 'Browser Only',
+  desktop: 'Desktop Only',
+  both: 'Browser and Desktop',
+  none: 'Hidden',
 };
 
 /** 「显示位置」子菜单：两端注入同一份，文案与设置页的显示位置下拉框一致。
@@ -100,23 +101,23 @@ export function buildMoreBranch(items: readonly MenuMoreItem[]): MenuBranch | nu
 
 /** 事件名 → 分类标签（无映射时用事件名本身）。 */
 const EVENT_LABELS: Record<string, string> = {
-  balance: '余额档位',
-  whisper: '碎碎念',
-  workStatus: '工作状态',
+  balance: 'Balance Animations',
+  whisper: 'Idle Chatter',
+  workStatus: 'Work Status',
 };
 
 /** 把动画名包成叶子。 */
-export const leaf = (anim: string): MenuLeaf => ({ label: anim, anim });
+export const leaf = (anim: string): MenuLeaf => ({ label: ANIMATION_LABELS.get(anim) ?? anim, anim });
 
 /** 由成品 animations 配置推导菜单树：一级「动作」→ 二级分类 → 三级动画名；空池与空分类自动省略。 */
 export function buildMenuTree(animations: Animations): MenuNode[] {
   const groups: MenuNode[] = [];
   const pools: Array<[string, string[]]> = [
-    ['待机', animations.idle],
-    ['转向', animations.turn],
-    ['拖拽', animations.drag],
-    ['点击回应', animations.clicks],
-    ['移动', animations.moves.actions.map((m) => m.name)],
+    ['Idle', animations.idle],
+    ['Look Around', animations.turn],
+    ['Drag', animations.drag],
+    ['Click Reactions', animations.clicks],
+    ['Movement', animations.moves.actions.map((m) => m.name)],
   ];
   for (const [label, pool] of pools) {
     if (pool.length) groups.push({ label, children: pool.map(leaf) });
@@ -124,7 +125,7 @@ export function buildMenuTree(animations: Animations): MenuNode[] {
   // 随机动作分类：noMirror 分类照样可点播，播放端朝右时强制朝左（见 isNoMirrorAnimation）
   const cats = (animations.categories ?? []).filter((c) => c.actions.length > 0);
   for (const c of cats) {
-    groups.push({ label: c.id, children: c.actions.map(leaf) });
+    groups.push({ label: CATEGORY_LABELS.get(c.id) ?? c.id, children: c.actions.map(leaf) });
   }
   // 事件动画：每个事件一个分类，不来自随机链；数组槽位展平为逐个叶子，候选都可点播预览。
   const events = animations.events ?? {};

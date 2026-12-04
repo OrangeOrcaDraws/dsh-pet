@@ -168,14 +168,14 @@ function createTray({
       ...(canAutostart
         ? [
             {
-              label: '开机自启',
+              label: 'Start at Login',
               type: 'checkbox',
               checked: isAutostartOn(),
               click: () => void toggleAutostart(),
             },
           ]
         : []),
-      ...(canQuit ? [{ label: '退出', click: quitApp }] : []),
+      ...(canQuit ? [{ label: 'Quit', click: quitApp }] : []),
     ];
     return Menu.buildFromTemplate([
       ...pets.map((pet) => ({
@@ -201,7 +201,7 @@ function createTray({
       const menu = await buildMenu();
       if (menu === null) return;
       tray = new Tray(trayIcon());
-      tray.setToolTip('dsh-pet 桌面宠物');
+      tray.setToolTip('dsh-pet Desktop Pet');
       tray.setContextMenu(menu);
       // Windows 上 setContextMenu 只接管右键，左键默认什么都不做（macOS 相反：左键即弹菜单）
       if (platform.leftClickPopsMenu) tray.on('click', () => tray.popUpContextMenu());

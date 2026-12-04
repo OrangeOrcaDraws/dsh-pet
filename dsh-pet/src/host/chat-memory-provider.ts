@@ -122,7 +122,7 @@ const PROVIDER_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 /** 内置实现：不读文件、不写文件；召回直接把核心拼好的那份交回去。 */
 const nativeProvider: ChatMemoryProvider = {
   id: NATIVE_MEMORY_ID,
-  name: '内置记忆',
+  name: 'Built-in Memory',
   recall: (req) => req.prepared,
 };
 

@@ -138,7 +138,7 @@ async function settle(): Promise<void> {
 function fileInput(row: FakeNode): FakeNode {
   const box = row.children.find((child) => child.props.class === 'avatarBox');
   const input = box?.children.find((child) => child.props.type === 'file');
-  assert.ok(input, '可换头像的条目必须带隐藏的 file input');
+  assert.ok(input, '可换Avatar的条目必须带隐藏的 file input');
   return input;
 }
 
@@ -165,7 +165,7 @@ test('内置条目：照样显示预览，但没有上传按钮', async () => {
     '内置条目不得出现文件选择框',
   );
   assert.equal(
-    box.children.some((child) => child.textContent === '上传头像'),
+    box.children.some((child) => child.textContent === 'Upload Avatar'),
     false,
     '内置条目不得出现上传按钮',
   );

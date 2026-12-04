@@ -16,8 +16,9 @@ import { zh } from './zh.ts';
 /** 字典命名空间。 */
 export const NS = 'pet.config';
 
-/** 按宿主语言 id 汇总的字典，整包交给 `ctx.locale.register`。 */
-export const dicts = { zh, en, ja, es, fr, de, ru, pt };
+/** Dictionaries for the host locale service. Use English for Chinese-host installations. */
+export const dicts = { zh: en, en, ja, es, fr, de, ru, pt };
 
-export { zh } from './zh.ts';
+export { en, zh };
+
 export type { Key } from './zh.ts';

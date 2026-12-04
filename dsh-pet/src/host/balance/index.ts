@@ -57,7 +57,10 @@ export async function queryBalance(
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       const timeout = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('余额查询超时（20 秒），请稍后重试')), PLUGIN_FETCH_TIMEOUT_MS);
+        timer = setTimeout(
+          () => reject(new Error('Balance check timed out after 20 seconds. Try again later.')),
+          PLUGIN_FETCH_TIMEOUT_MS,
+        );
         timer.unref();
       });
       // 超时只结束宿主等待，不宣称取消第三方请求；迟到结果由 race 丢弃。
@@ -76,7 +79,7 @@ export async function queryBalance(
     if (!resolved) return failed(provider, 'credential-missing', '缺少凭证 ' + def.credential.ref);
     key = resolved;
   } else if (!resolveAccount) {
-    return failed(provider, 'credential-missing', '缺少账号服务（' + provider + '）');
+    return failed(provider, 'credential-missing', 'Account service unavailable (' + provider + ')');
   }
 
   try {

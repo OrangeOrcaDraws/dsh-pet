@@ -29,6 +29,6 @@ test('账号路由：独立模式没有账号服务，只能明确不可用而�
     ok: false,
     provider: 'deepseek-account',
     reason: 'credential-missing',
-    message: '缺少账号服务（deepseek-account）',
+    message: 'Account service unavailable (deepseek-account)',
   });
 });

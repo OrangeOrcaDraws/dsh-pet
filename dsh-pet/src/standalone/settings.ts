@@ -77,7 +77,10 @@ const settingsSchema = z
 /** 校验设置补丁。 */
 export function validateSettings(input: unknown): z.infer<typeof settingsSchema> {
   const result = settingsSchema.safeParse(input);
-  if (!result.success) throw new Error('设置无效：请检查协议、接口地址、间隔（至少 60 秒）和输出上限（128–4096）');
+  if (!result.success)
+    throw new Error(
+      'Invalid settings. Check the protocol, base URL, interval (at least 60 seconds), and output limit (128–4096).',
+    );
   return result.data;
 }
 

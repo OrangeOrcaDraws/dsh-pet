@@ -69,7 +69,7 @@ function mergePets(
 ): Record<string, unknown>[] {
   const basePet: Record<string, unknown> = basePets[0] ?? {};
   if (!Array.isArray(raw) || raw.length === 0) {
-    warnOnce(`${label}:pets`, `「${label}」的 pets 缺失或为空，已取默认宠物列表`);
+    warnOnce(`${label}:pets`, `${label} has no pets configured. Using the built-in pet list.`);
     return basePets;
   }
   const out: Record<string, unknown>[] = [];

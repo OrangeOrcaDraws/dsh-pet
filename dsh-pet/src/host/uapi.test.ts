@@ -54,7 +54,7 @@ describe('fetchUapiWeather —— 字段换算', () => {
 
     assert.equal(hit?.region, '江西省');
     assert.equal(hit?.city, '南昌市');
-    assert.equal(hit?.weather.summary, '小雨');
+    assert.equal(hit?.weather.summary, 'Light rain');
     assert.equal(hit?.weather.temperatureC, 17);
     assert.equal(hit?.weather.apparentC, 17);
     assert.equal(hit?.weather.humidityPercent, 82);

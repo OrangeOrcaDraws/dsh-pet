@@ -243,7 +243,7 @@ function bodyOfReply(text: string): string {
   const plain = plainText(text);
   const body = plain.replace(FILLER_OPENING, '') || plain;
   const first = firstSentence(body);
-  return clip(Array.from(first).length < MIN_BODY ? body : first) || '回合已完成';
+  return clip(Array.from(first).length < MIN_BODY ? body : first) || 'Turn complete';
 }
 
 /** 通知帧：宿主半侧转发过来的一条 DSH 事件。 */
@@ -292,15 +292,15 @@ export function frameToToast(
       if (kind === 'error') {
         const message = collapse(ev.data?.reason?.error?.message ?? '');
         return {
-          title: titleOf(sessionTitle, '生成失败'),
-          body: message ? clip(`生成失败：${message}`) : '生成失败',
+          title: titleOf(sessionTitle, 'Generation Failed'),
+          body: message ? clip(`Generation failed: ${message}`) : 'Generation Failed',
           icon: NOTIFY_ICONS.error,
         };
       }
       if (kind === 'max-tokens')
         return {
-          title: titleOf(sessionTitle, '输出被截断'),
-          body: '已达到输出 token 上限',
+          title: titleOf(sessionTitle, 'Output Cut Short'),
+          body: 'The output token limit was reached',
           icon: NOTIFY_ICONS.truncated,
         };
       // aborted（用户/父代理取消）、interrupted（崩溃恢复）等：不弹
@@ -309,10 +309,10 @@ export function frameToToast(
     case 'approval/requested': {
       const toolName = collapse(frame.toolName);
       const reason = collapse(frame.reason);
-      const detail = toolName ? `工具「${toolName}」${reason ? `：${reason}` : ''}` : reason;
+      const detail = toolName ? `Tool “${toolName}”${reason ? `: ${reason}` : ''}` : reason;
       return {
-        title: titleOf(sessionTitle, '正在申请权限'),
-        body: detail ? clip(`需要批准：${detail}`) : '需要你批准',
+        title: titleOf(sessionTitle, 'Permission Requested'),
+        body: detail ? clip(`Approval required: ${detail}`) : 'Your approval is needed',
         icon: NOTIFY_ICONS.approval,
       };
     }
@@ -321,14 +321,14 @@ export function frameToToast(
         (Array.isArray(frame.questions) && (frame.questions as Array<{ question?: string }>)[0]?.question) || '';
       const plain = plainText(question);
       return {
-        title: titleOf(sessionTitle, '模型在等你回答'),
-        body: plain ? clip(`待回答：${plain}`) : '需要你回答',
+        title: titleOf(sessionTitle, 'Waiting for Your Reply'),
+        body: plain ? clip(`Awaiting your reply: ${plain}`) : 'Your reply is needed',
         icon: NOTIFY_ICONS.question,
       };
     }
     case 'host/agent-error': {
       return {
-        title: '生成失败',
+        title: 'Generation Failed',
         body: clip(typeof frame.message === 'string' ? frame.message : ''),
         icon: NOTIFY_ICONS.error,
       };

@@ -214,7 +214,7 @@ async function setupPage(): Promise<Page> {
             commandcode: { protocol: 'openai-compatible', baseUrl: 'https://cc.test/v1', model: '' },
           },
           services: [
-            { id: 'custom', label: '自定义', keyName: 'CUSTOM_API_KEY', protocol: 'openai-compatible' },
+            { id: 'custom', label: 'Custom', keyName: 'CUSTOM_API_KEY', protocol: 'openai-compatible' },
             {
               id: 'deepseek-official',
               label: 'DeepSeek 官方',
@@ -301,7 +301,7 @@ test('public settings are an allowlist even if backend accidentally includes cre
     protocol: 'anthropic',
     service: 'deepseek-official',
     profiles: { custom: { protocol: 'anthropic', baseUrl: '', model: '' } },
-    services: [{ id: 'custom', label: '自定义' }],
+    services: [{ id: 'custom', label: 'Custom' }],
     apiKey: 'never expose',
     token: 'never expose',
     hasKey: true,
@@ -312,7 +312,7 @@ test('public settings are an allowlist even if backend accidentally includes cre
     protocol: 'anthropic',
     service: 'deepseek-official',
     profiles: { custom: { protocol: 'anthropic', baseUrl: '', model: '' } },
-    services: [{ id: 'custom', label: '自定义' }],
+    services: [{ id: 'custom', label: 'Custom' }],
     hasKey: true,
     model: 'x',
   });
@@ -320,7 +320,7 @@ test('public settings are an allowlist even if backend accidentally includes cre
 });
 
 test('settings shell is accessible, self contained, and never saves browser secrets', () => {
-  assert.match(settingsPage, /lang="zh-CN"/);
+  assert.match(settingsPage, /lang="en"/);
   assert.match(settingsPage, /type="password"/);
   assert.match(settingsPage, /aria-live="polite"/);
   assert.match(settingsPage, /data-tab="config"/);
@@ -337,10 +337,10 @@ test('启动：地址片段被清掉，密钥框清空并显示已保存', async
   const page = await setupPage();
   assert.equal(page.stripped(), '/standalone-ai/');
   assert.equal(page.element('apiKey').value, '');
-  assert.equal(page.element('key-state').textContent, '已保存 · 不回显');
+  assert.equal(page.element('key-state').textContent, 'Saved · Hidden');
   assert.ok(
     page.aiRequests().every(({ options }) => options.headers['X-DSH-Pet-Token'] === 'process-capability'),
-    'AI 请求必须带本次运行的访问令牌',
+    'AI 请求必须带本次运行的Access Token',
   );
 });
 
@@ -367,7 +367,7 @@ test('查询余额：选了服务商才可点，结果拼成一行金额并带�
   await settle();
   const button = page.element('balance-btn');
   const result = page.element('balance-result');
-  assert.equal(button.disabled, false, '已保存 deepseek-official，按钮应可点');
+  assert.equal(button.disabled, false, '已Save deepseek-official，按钮应可点');
 
   const balanceRequests = () => page.requests.filter(({ url }) => url === '/standalone-ai/balance');
   await button.listeners.click();
@@ -384,12 +384,12 @@ test('删除密钥：先弹确认框，取消不发请求，确认才提交 clea
   const page = await setupPage();
   page.element('key-delete').listeners.click();
   await settle();
-  assert.equal(page.lastDialogActions().length, 2, '删除前必须先弹确认框');
+  assert.equal(page.lastDialogActions().length, 2, 'Delete前必须先弹Confirm框');
 
   const before = page.aiRequests().length;
   page.lastDialogActions()[0].listeners.click();
   await settle();
-  assert.equal(page.aiRequests().length, before, '取消后不得发出删除请求');
+  assert.equal(page.aiRequests().length, before, 'Cancel后不得发出Delete请求');
 
   page.element('key-delete').listeners.click();
   await settle();
@@ -397,8 +397,8 @@ test('删除密钥：先弹确认框，取消不发请求，确认才提交 clea
   await settle();
   assert.equal(page.lastAiBody().clearKey, true);
   assert.equal(page.lastAiBody().service, 'deepseek-official', '删的必须是用户当前看到的这家');
-  assert.equal(page.element('key-state').textContent, '尚未设置');
-  assert.equal(page.element('key-actions').hidden, true, '没有密钥时不再显示删除入口');
+  assert.equal(page.element('key-state').textContent, 'Not set');
+  assert.equal(page.element('key-actions').hidden, true, '没有密钥时不再显示Delete入口');
 });
 
 test('拉取模型：用表单草稿请求端点，选中后写回输入框并标记未保存', async () => {
@@ -416,7 +416,7 @@ test('拉取模型：用表单草稿请求端点，选中后写回输入框并�
     apiKey: 'draft-key',
   });
   assert.equal(modelRequests()[0].options.headers['X-DSH-Pet-Token'], 'process-capability');
-  assert.match(page.element('model-result').textContent, /已拉取 2 个模型/);
+  assert.match(page.element('model-result').textContent, /Found 2 models/);
   assert.equal(page.element('model').value, 'x', '拉取本身不得改动已填的模型');
 
   const menus = page.body.children.filter((kid) => kid.className === 'selectMenu');

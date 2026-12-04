@@ -4,6 +4,7 @@
  * @module dsh-pet/src/shared/menu/memes
  */
 import { MENU_LABELS } from './catalog.ts';
+import { MEME_LABELS } from './labels.ts';
 import type { MenuBranch, MenuLeaf, MenuNode } from './types.ts';
 
 /** 分组依据：条目级的三项配置，合并器已吹进每只宠物。 */
@@ -56,7 +57,7 @@ export function groupMemes(source: MemeGroupSource): MemeGroups {
 
 /** 单张图 → 菜单叶子：点它就是「用这张图说一句」；给了缩略图地址就带上，菜单据此画小图。 */
 function memeLeaf(name: string, thumbOf?: (name: string) => string): MenuLeaf {
-  const leaf: MenuLeaf = { label: name, action: 'whisper', image: name };
+  const leaf: MenuLeaf = { label: MEME_LABELS.get(name) ?? name, action: 'whisper', image: name };
   if (thumbOf) leaf.thumb = thumbOf(name);
   return leaf;
 }
@@ -91,8 +92,8 @@ export function buildMemeBranch(source: MemeGroupSource, thumbOf?: (name: string
   const { chat, other } = groupMemes(source);
   const leaf = (name: string): MenuLeaf => memeLeaf(name, thumbOf);
   const groups: MenuNode[] = [];
-  if (chat.length > 0) groups.push({ label: '纳入对话的配图', children: chat.map(leaf) });
-  if (other.length > 0) groups.push({ label: '其他', children: other.map(leaf) });
+  if (chat.length > 0) groups.push({ label: 'Available in Chat', children: chat.map(leaf) });
+  if (other.length > 0) groups.push({ label: 'Other', children: other.map(leaf) });
   if (groups.length === 0) return null;
   return { id: 'meme', label: MENU_LABELS.meme, children: groups };
 }

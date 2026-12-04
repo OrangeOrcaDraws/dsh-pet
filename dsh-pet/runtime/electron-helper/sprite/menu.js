@@ -8,7 +8,7 @@
 'use strict';
 
 // 菜单首项文案随宿主形态变：桌面应用唤起主窗口，独立模式打开本机 AI 设置页，web 宿主打开站点。
-const OPEN_LABEL = { desktop: '打开软件', standalone: '打开 AI 设置', web: '打开网站' };
+const OPEN_LABEL = { desktop: 'Open App', standalone: 'Open Settings', web: 'Open Website' };
 
 /** 睡觉拒绝台词的气泡时长（ms）：比默认 10s 略短，它只是「被打扰了」的一句回绝。 */
 const SLEEP_REFUSE_BUBBLE_MS = 8000;
@@ -48,8 +48,8 @@ Object.assign(PetSprite.prototype, {
     // 排在「配图」之后、动作树之前（与浏览器端的菜单同一排法）。
     // 该条目没配 animations.sleep 就整项不出现——与配置注释「不写 = 没有睡觉功能」一致。
     if (Array.isArray(this.animations.sleep) && this.animations.sleep.length > 0) {
-      if (this.sleeping) tools.push({ label: '起来', action: 'wake', hint: S.SLEEP_HOTKEY_HINT });
-      else tools.push({ label: '睡觉', action: 'sleep', hint: S.SLEEP_HOTKEY_HINT });
+      if (this.sleeping) tools.push({ label: 'Wake Up', action: 'wake', hint: S.SLEEP_HOTKEY_HINT });
+      else tools.push({ label: 'Sleep', action: 'sleep', hint: S.SLEEP_HOTKEY_HINT });
     }
     // 动作树之后是维护类：显示位置 → 重载配置 → 回到初始位置。
     const tail = [
@@ -153,7 +153,7 @@ Object.assign(PetSprite.prototype, {
       return;
     }
     if (leaf.action === 'set-display') {
-      this.setPetDisplay(leaf.display); // 改这只宠物的显示位置：写 display 配置，由宿主重载生效
+      this.setPetDisplay(leaf.display); // 改这只宠物的Show Pet In：写 display 配置，由宿主重载生效
       return;
     }
     if (leaf.action === 'reload') {
@@ -259,10 +259,10 @@ Object.assign(PetSprite.prototype, {
   /** 截一帧（主进程取宠物所在屏）；形状与浏览器侧 EncodedImage 一致，拿不到就抛给调用方决定。 */
   async captureEncoded() {
     if (!window.petBridge || typeof window.petBridge.captureScreen !== 'function') {
-      throw new Error('当前环境不支持截屏');
+      throw new Error('Screen capture is unavailable here');
     }
     const shot = await window.petBridge.captureScreen();
-    if (!shot) throw new Error('没有取到屏幕画面');
+    if (!shot) throw new Error('No screen image was captured');
     return {
       base64: shot.data,
       mediaType: shot.mediaType,
@@ -280,7 +280,7 @@ Object.assign(PetSprite.prototype, {
     try {
       encoded = await this.captureEncoded();
     } catch (error) {
-      const reason = '截屏失败：' + (error && error.message ? error.message : error);
+      const reason = 'Screen capture failed: ' + (error && error.message ? error.message : error);
       if (this.chatMount) {
         this.chatMount.flash(reason);
         return;
@@ -416,7 +416,7 @@ Object.assign(PetSprite.prototype, {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ id: this.pet.id, display }),
     }).catch((e) => {
-      console.warn('[dsh-pet] 显示位置请求失败（宿主不可达？）', e);
+      console.warn('[dsh-pet] Show Pet In请求失败（宿主不可达？）', e);
     });
   },
 

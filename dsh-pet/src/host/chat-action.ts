@@ -5,6 +5,7 @@
  * 与 ./anim 分开：那边回答「/anim 该不该播、播哪个」，这边只服务对话这一条触发路径。
  * @module dsh-pet/src/host/chat-action
  */
+import { ANIMATION_LABELS } from '../shared/menu/labels.ts';
 
 /**
  * 对话联动可用的动作：`animations.categories` 下全部动作（去重，保持配置顺序）。
@@ -40,9 +41,9 @@ export function chatActionNames(animations: unknown): string[] {
  */
 export function actionInstruction(names: readonly string[]): string {
   return (
-    '\n\n[动作] 回复结尾可选做一个动作给用户看，从下列清单里挑最贴合当前语境的：\n' +
-    names.map((name) => '- ' + name).join('\n') +
-    '\n挑中就在回复最后另起一行写 [动作:名称]（名称原样照抄）；没有合适的就完全不要写这个标记。'
+    '\n\n[Animations] Optionally perform one action that best fits your reply:\n' +
+    names.map((name) => '- ' + name + ': ' + (ANIMATION_LABELS.get(name) ?? name)).join('\n') +
+    '\nTo perform an action, copy its exact ID into [action:ID] on its own line after the reply. Omit the tag if none fits.'
   );
 }
 
@@ -58,7 +59,7 @@ export function actionInstruction(names: readonly string[]): string {
  */
 export function extractChatAction(text: string, names: readonly string[]): { text: string; action?: string } {
   // 全局正则带 lastIndex，复用会漏匹配：每次新建一个。
-  const tag = /\[动作[:：]\s*([^\]\n]+?)\s*\]/g;
+  const tag = /\[(?:action|动作)[:：]\s*([^\]\n]+?)\s*\]/g;
   let action: string | undefined;
   let tagged = false;
   const cleaned = text.replace(tag, (_tag, raw: string) => {

@@ -55,7 +55,7 @@ async function saveUserLayer(deps: PetRouteDeps, input: RouteInput): Promise<Rou
     // 保存是白名单重建，existing 读不出来就等于把文件里剩下的内容整份丢掉，而且静默——
     // 所以回 needConfirm 让设置页弹窗（取消 = 不动文件；确认 = 带 ?force=1 强行重建）。
     if (input.url.searchParams.get('force') !== '1' && userConfigUnparsable(configPaths)) {
-      return failResult('user-config-unparsable', '用户配置无法解析，需确认后重建', {
+      return failResult('user-config-unparsable', 'Could not read the user configuration. Confirm to rebuild it.', {
         needConfirm: true,
         userFile: userConfigPath,
       });

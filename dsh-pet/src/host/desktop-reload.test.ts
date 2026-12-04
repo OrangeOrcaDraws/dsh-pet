@@ -55,10 +55,10 @@ describe('桌面端「重载配置」—— 菜单 → 宿主重启 Helper', () 
   });
 
   test('桌面端：菜单项存在、动作有分支，且请求的路由名与宿主一致', () => {
-    assert.equal(MENU_LABELS.reload, '重载配置', '菜单文案的唯一来源里必须有这一项');
+    assert.equal(MENU_LABELS.reload, 'Reload Settings', '菜单文案的唯一来源里必须有这一项');
     assert.ok(
       /label: S\.MENU_LABELS\.reload, action: 'reload'/.test(sprite),
-      '桌面端右键菜单必须有「重载配置」项，且文案取自 MENU_LABELS',
+      '桌面端右键菜单必须有「Reload Settings」项，且文案取自 MENU_LABELS',
     );
     assert.ok(/leaf\.action === 'reload'/.test(sprite), 'onMenuAction 必须有 reload 分支（否则点了没反应）');
     const m = /fetch\(BASE \+ '\/([a-z-]+)', \{ method: 'POST' \}\)/.exec(sprite);

@@ -113,7 +113,11 @@ describe('createMenu', () => {
       main: { pets: [{ id: 'pet-1' }], animations: { baifan: ['a', 'b'] } },
     }));
     const { show, starts } = fakeShow();
-    const menu = makeMenu(() => ({ menuEvents: () => ({ ok: true, events: { 吃白饭: 'pet-1' } }) }), transport, show);
+    const menu = makeMenu(
+      () => ({ menuEvents: () => ({ ok: true, events: { 'Rice Time': 'pet-1' } }) }),
+      transport,
+      show,
+    );
 
     menu.tick();
     await flush();
@@ -151,13 +155,17 @@ describe('createMenu', () => {
     const post = calls.find((rec) => rec.method === 'POST');
     assert.ok(post !== undefined, '配了玩法应发 POST /menu/item');
     assert.equal(post.path, '/menu/item');
-    assert.deepEqual((post.body as Record<string, unknown>).owner, 'dsh-pet-baifan', '菜单项 owner 固定为吃白饭');
+    assert.deepEqual((post.body as Record<string, unknown>).owner, 'dsh-pet-baifan', '菜单项 owner 固定为Rice Time');
   });
 
   test('点播：被点的宠物不属于任何条目 → 不开演', async () => {
     const { transport } = fakeTransport(() => ({ main: { pets: [{ id: 'other' }], animations: { baifan: ['a'] } } }));
     const { show, starts } = fakeShow();
-    const menu = makeMenu(() => ({ menuEvents: () => ({ ok: true, events: { 吃白饭: 'pet-1' } }) }), transport, show);
+    const menu = makeMenu(
+      () => ({ menuEvents: () => ({ ok: true, events: { 'Rice Time': 'pet-1' } }) }),
+      transport,
+      show,
+    );
 
     menu.tick();
     await flush();
@@ -168,7 +176,11 @@ describe('createMenu', () => {
   test('dispose 后：不再读点击', async () => {
     const { transport, calls } = fakeTransport(() => ({ ok: true }));
     const { show } = fakeShow();
-    const menu = makeMenu(() => ({ menuEvents: () => ({ ok: true, events: { 吃白饭: 'pet-1' } }) }), transport, show);
+    const menu = makeMenu(
+      () => ({ menuEvents: () => ({ ok: true, events: { 'Rice Time': 'pet-1' } }) }),
+      transport,
+      show,
+    );
 
     menu.dispose();
     menu.tick();

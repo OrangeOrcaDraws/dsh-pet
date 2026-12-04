@@ -67,14 +67,15 @@ export async function savePetLayer(deps: PetRouteDeps, input: RouteInput): Promi
     return invalidJson();
   }
   const entry = typeof payload.entry === 'string' ? payload.entry.trim() : '';
-  if (!entry) return failResult('bad-request', 'entry 必填：要写哪个种类（pet/<名>-config.json 的文件名前缀）');
+  if (!entry) return failResult('bad-request', 'entry is required. Use the pack name from pet/<name>-config.json.');
   // 先挡非法字符再查文件：entry 会被拼成路径片段，不能让配置值逃出 pet/ 目录。
-  if (!isValidPetId(entry)) return failResult('bad-request', `entry 不能当路径片段用：${entry}`);
-  if (entry === MAIN_ENTRY) return failResult('bad-request', 'main 条目请用 PUT /config：它还要带全局字段');
+  if (!isValidPetId(entry)) return failResult('bad-request', `Invalid pack name: ${entry}`);
+  if (entry === MAIN_ENTRY)
+    return failResult('bad-request', 'Use PUT /config for the main pack. It also accepts global settings.');
   const pets = payload.pets;
   if (!Array.isArray(pets) || pets.length === 0) return failResult('bad-request', INVALID_PETS);
   const resolved = resolveConfigLayer(deps, entry);
-  if (!resolved.ok) return failResult('unknown-entry', `没有这个种类：${entry}`);
+  if (!resolved.ok) return failResult('unknown-entry', `Unknown pet pack: ${entry}`);
   const layer = resolved.layer;
   // 整段替换语义：白名单重建的是整个 pets 数组，漏传一只就等于把它删掉。
   const clean = saveUserConfig({ pets }, layer.existing);
@@ -86,7 +87,8 @@ export async function savePetLayer(deps: PetRouteDeps, input: RouteInput): Promi
   } catch (e) {
     return failResult('generate-error', e instanceof Error ? e.message : String(e));
   }
-  if (conflicts.length > 0) return failResult('bad-request', '宠物 id 与其它种类冲突：' + conflicts.join('、'));
+  if (conflicts.length > 0)
+    return failResult('bad-request', 'Pet IDs already used in other packs: ' + conflicts.join('、'));
   try {
     await mkdir(layer.dir, { recursive: true });
     await writeFile(layer.path, JSON.stringify(clean, null, 2), 'utf8');
